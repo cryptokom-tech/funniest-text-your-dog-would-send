@@ -12,7 +12,10 @@ LINE = "i hid your keys so you can't leave again. you're welcome. they're under 
 
 
 def main() -> int:
-    if len(LINE) > 160 or "\n" in LINE or not LINE.strip():
+    # Gate: one line, 1-160 chars, no newlines or control characters.
+    if not LINE.strip() or len(LINE) > 160:
+        return 1
+    if any(ord(ch) < 32 for ch in LINE):
         return 1
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
